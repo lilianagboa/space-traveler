@@ -1,0 +1,283 @@
+:root { 
+    --primary: #14162C;
+    --secondary: #025472;
+    --background: #101010;
+    --cyan: #00E5FF; 
+    --brightPink: #ff00ff; 
+    --purple: #A020F0;
+}
+
+body { 
+    margin: 0; 
+    font-family: 'Franklin Gothic Medium';
+    background: var(--background);
+}
+
+button { 
+    border: 0; 
+    padding: 8px; 
+    border-radius: 4px;
+    color: white; 
+    background-color: var(--primary);
+    cursor: pointer;
+}
+
+h1 { 
+    color: white; 
+    font-size: 2em;
+    text-align: center;
+}
+
+/* homepage */
+
+.homepage { 
+    display: inline-block;
+    margin: 10px; 
+    padding: 20px;
+    margin-top: -1cm;
+}
+
+.homepage p {
+    color: var(--secondary); 
+    font-size: 1.5em;
+    color: whitesmoke;
+    border: double 5px var(--secondary);
+    margin: 1.5em 0; 
+    padding: 1.5em;
+    background-color: var(--primary);
+}
+
+/* navbar */
+
+header nav { 
+    display: flex; 
+    gap: 50px; 
+    justify-content: center; 
+    max-width: 12000px; 
+    margin: 0 auto; 
+    padding: 2em ;
+    font-size: 1.2em;
+}
+
+header nav a { 
+    text-decoration: none; 
+    padding: 6px; 
+    border: dotted 2px #C7D3DD;
+    border-radius: 4px; 
+    color: #C7D3DD; 
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+header nav a:hover { 
+    background-color: var(--secondary); 
+    color: white; 
+    border: 2px solid white;
+}
+header nav a:active { 
+    transform: scale(0.95);
+    border: 2px solid white;
+}
+
+
+/* page content */
+
+main { 
+    max-width: 1200px; 
+    margin: 40px auto; 
+}
+
+
+/* spacecrafts */
+
+.spacecrafts-page h2 { 
+    color: white; 
+    text-align: center; 
+    font-size: 1.8em; 
+}
+
+.spacecrafts-page { 
+   color: white; 
+   text-align: center; 
+   margin-top: -1cm;
+}
+
+.spacecraft-card { 
+    display: flex; 
+    gap: 20px;
+    position: relative;
+
+    border: solid 2px var(--secondary); 
+    border-radius: 8px; 
+
+    margin: 20px auto; 
+    padding: 20px; 
+    background-color: var(--primary);
+    width: 700px; 
+    text-align: left;
+}
+
+.craft-picture { 
+    width: 20%; 
+    height: 20%; 
+    border-radius: 8px; 
+    margin-bottom: 1px; 
+}
+
+.craft-name { 
+    font-size: 1.5em; 
+    font-weight: bold;
+    margin-bottom: 10px; 
+}
+
+.craft-capacity { 
+    font-size: 1.2em; 
+    margin-bottom: 10px; 
+}
+
+.craft-info {
+    flex: 1;                /* take remaining space */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.destroy-btn {
+    background-color: rgb(106, 105, 105);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 0 5px rgba(254, 254, 254, 0.6);
+    transition: 0.2s ease;
+
+    position: absolute;
+    right: 25px;
+    top: 10px;
+}
+
+.destroy-btn:hover {
+    background-color: #ff1a1a;
+    box-shadow: 0 0 18px rgba(255, 0, 0, 0.8);
+    transform: scale(1.05);
+}
+
+
+
+/* building the craft */
+
+.build-craft-button { 
+    background-color: var(--cyan);
+    border: 4px outset #E0FFFF;
+    border-radius: 5%;
+    color: var(--primary); 
+    font-weight: bold;
+    display: block; 
+    margin-left: 0; 
+    padding: 8px; 
+    max-width: 10em;
+}
+.build-craft-button:hover { 
+    background-color: var(--secondary); 
+    color: white; 
+    border: 4px outset white;
+    transition: all 0.2s ease;
+
+}
+.build-craft-button:active { 
+    transform: scale(0.95); 
+}
+
+.building-form { 
+    display: flex;
+    flex-direction: column;  
+    align-items: flex-start; 
+    gap: 12px;             
+    max-width: 500px;       
+    margin: 20px 0;   
+}
+
+.building-form input,
+.building-form textarea {
+    width: 100%;            
+    padding: 8px;
+    border: 1px solid var(--secondary);
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.building-form button {
+    font-size: -1em;
+    background-color: var(--secondary);
+    border: 4px outset #E0FFFF;
+    border-radius: 5%;
+    color: white; 
+    font-weight: bold;
+    display: block; 
+    margin-left: 0; 
+    padding: 8px; 
+    max-width: 10em;
+}
+.building-form button:hover { 
+    transform: scale(1.05);
+}
+
+ /* planets page  */
+.planet-title { 
+    font-weight: bold; 
+    font-size: 3em;
+    text-shadow: rgb(135, 134, 134) 5px 3px 8px;
+}
+
+.planets-page  { 
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px; 
+    justify-content: center;
+    margin: 10px; 
+    padding: 20px;
+}
+.planet-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 20px;
+    margin: 20px;
+    width: 160px;
+
+    border: 10px double var(--secondary);
+    border-radius: 10px;
+
+    background: black;
+    text-decoration: none;
+    color: white;
+    box-shadow: 
+        0 0 20px rgba(0, 229, 255, 0.4),  
+        0 0 40px rgba(0, 229, 255, 0.1),
+        0 10px 20px rgba(0,0,0,0.4);      
+}
+.planet-card:hover {
+    transform: translateY(-5px) scale(1);  /* lift + slight zoom */
+    box-shadow: 
+        0 0 30px rgba(0, 229, 255, 0.7), 
+        0 0 60px rgba(0, 229, 255, 0.3),
+        0 15px 25px rgba(0,0,0,0.5);
+}
+
+.planet-name {
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.planet-picture { 
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-top: 20px;
+}
