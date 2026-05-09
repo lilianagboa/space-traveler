@@ -1,10 +1,34 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 
 import { craftAdded } from './SpaceCraftsSlice';
 
+import PropTypes from 'prop-types';
+
+const FormField = ({ label, id, error, children }) => (
+    <div className="form-field">
+      <label htmlFor={id}>{label}</label>
+      {children}
+      {error && <span className="field-error">{error}</span>}
+    </div>
+  );
+  
+  FormField.propTypes = {
+    label: PropTypes.string.isRequired,
+    id: PropTypes.string.isRequired,
+    error: PropTypes.string,
+    children: PropTypes.node.isRequired,
+  };
+
+
 export default function Build() {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
+
+    const [fields, setFields] = useState({ name: "", capacity: "", description: "", picture: "" });
+    const [errors, setErrors] = useState({});
+    const [submitError, setSubmitError] = useState(null);
 
     const [name, setName] = useState('');
     const [capacity, setCapacity] = useState('');
@@ -15,6 +39,26 @@ export default function Build() {
     const onCapacityChanged = e => setCapacity(e.target.value);
     const onDescriptionChanged = e => setDescription(e.target.value);
     const onPictureChanged = e => setPicture(e.target.value);
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setFields((prev) => ({ ...prev, [name]: value }));
+        if (errors[name]) setErrors((prev) => ({ ...prev, [name]: "" }));
+      };
+    
+      const validate = () => {
+        const newErrors = {};
+        if (!fields.name.trim()) newErrors.name = "Spacecraft name is required.";
+        if (!fields.capacity || fields.capacity <= 0)
+          newErrors.capacity = "Capacity must be a positive number.";
+        if (!fields.description.trim()) newErrors.description = "Description is required.";
+        if (!fields.picture.trim()) newErrors.picture = "Picture URL is required.";
+        else {
+          try { new URL(fields.picture); }
+          catch { newErrors.picture = "Please enter a valid URL."; }
+        }
+        return newErrors;
+      };
 
     const onSaveCraftClicked = () => {
         if (name && capacity && description && picture) {
